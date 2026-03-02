@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PENGU.FUN 🐧 | Meme Coin Launchpad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Kavoon&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #FDF6E3;
+            --bg-light: #FFF8EB;
+            --primary-orange: #D2691E;
+            --primary-dark: #8B4513;
+            --accent-gold: #F0C674;
+            --text-dark: #3E2723;
+            --text-brown: #6D4C41;
+            --text-muted: #8D6E63;
+            --border-color: #D7CCC8;
+            --progress-bg: #EFEBE9;
+            --progress-fill: #D2691E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(253, 246, 227, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .nav-logo span {
+            font-family: 'Kavoon', cursive;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-brown);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-orange);
+        }
+
+        .nav-cta {
+            background: var(--primary-orange);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            padding: 120px 80px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(210, 105, 30, 0.1);
+            border: 1px solid rgba(210, 105, 30, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--primary-orange);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: var(--text-dark);
+        }
+
+        .hero h1 span {
+            color: var(--primary-orange);
+        }
+
+        .purchase-section {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            margin-top: 32px;
+        }
+
+        .purchase-label {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-orange);
+            margin-bottom: 16px;
+        }
+
+        .purchase-amount {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-brown);
+            margin-bottom: 24px;
+        }
+
+        .purchase-amount img {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            margin-top: 24px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--progress-bg);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--progress-fill);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+        }
+
+        /* Donation Limits Section */
+        .donation-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .donation-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-orange);
+            margin-bottom: 20px;
+        }
+
+        .donation-limits {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .limit-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .limit-item:last-child {
+            border-bottom: none;
+        }
+
+        .limit-label {
+            font-weight: 600;
+            color: var(--text-brown);
+        }
+
+        .limit-value {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        /* Features Section */
+        .section {
+            padding: 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .feature-card {
+            display: flex;
+            gap: 24px;
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .feature-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 16px;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .feature-content h3 {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--primary-orange);
+            margin-bottom: 12px;
+        }
+
+        .feature-content p {
+            color: var(--text-brown);
+            line-height: 1.7;
+        }
+
+        /* How It Works Section */
+        .steps-section {
+            background: white;
+            padding: 80px;
+        }
+
+        .steps-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 40px;
+            background: var(--bg-light);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-orange);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .step-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 24px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .step-card h3 {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: var(--text-brown);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 60px 80px 30px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-brand img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .footer-brand span {
+            font-family: 'Kavoon', cursive;
+            font-size: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--primary-orange);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+                padding: 100px 40px 60px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 60px 40px;
+            }
+
+            .steps-section {
+                padding: 60px 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 80px 20px 40px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 40px 20px;
+            }
+
+            .steps-section {
+                padding: 40px 20px;
+            }
+
+            .feature-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .feature-image {
+                margin: 0 auto;
+            }
+
+            footer {
+                padding: 40px 20px 20px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 24px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <span>🐧</span>
+            <span>PENGU.FUN</span>
+        </div>
+        <div class="nav-links">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#how-it-works" class="nav-link">How It Works</a>
+            <a href="#buy" class="nav-cta">Buy $PENGU</a>
+        </div>
+        <button class="mobile-menu-btn">☰</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>🚀</span> Launching on BSC
+            </div>
+            <h1>Launch Your <span>Meme Coin</span> with PENGU.FUN</h1>
+            <p>The ultimate meme coin launchpad on Binance Smart Chain. Low gas fees, fast transactions, and a vibrant community of 1.6M+ Pudgy Penguin fans.</p>
+            
+            <div class="purchase-section">
+                <div class="purchase-label">Purchase Amount</div>
+                <div class="purchase-amount">
+                    <span>🟡</span>
+                    <span>22 BSC</span>
+                </div>
+                
+                <div class="progress-section">
+                    <div class="progress-label">
+                        <span>Progress</span>
+                        <span>60%/100%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="donation-section">
+                <div class="donation-title">Donation Limits</div>
+                <div class="donation-limits">
+                    <div class="limit-item">
+                        <span class="limit-label">Per wallet</span>
+                        <span class="limit-value">0.1 - 3 BNB</span>
+                    </div>
+                    <div class="limit-item">
+                        <span class="limit-label">Soft Cap</span>
+                        <span class="limit-value">100 BNB</span>
+                    </div>
+                    <div class="limit-item">
+                        <span class="limit-label">Hard Cap</span>
+                        <span class="limit-value">200 BNB</span>
+                    </div>
+                </div>
+                <p style="margin-top: 16px; color: var(--text-muted); font-size: 0.9rem;">Excess donations will be automatically refunded.</p>
+            </div>
+        </div>
+        
+        <div class="hero-image">
+            <div style="font-size: 15rem;">🐧</div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="section-header">
+            <h2>Why Choose Pengu.Fun</h2>
+            <p style="color: var(--text-brown);">The best platform for launching and trading meme coins</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-image">💰</div>
+                <div class="feature-content">
+                    <h3>Dividend Mode</h3>
+                    <p>Give back platform revenues to $PENGU and $PFUN token holders through the dividend pool!</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-image">🎁</div>
+                <div class="feature-content">
+                    <h3>Airdrops & Incentives</h3>
+                    <p>PENGU.FUN will airdrop $PFUN tokens to $PENGU token holders. 25% of the airdrop will be allocated to the Pudgy community.</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-image">😂</div>
+                <div class="feature-content">
+                    <h3>Meme Culture</h3>
+                    <p>PENGU.FUN inherits the meme culture of Pudgy Penguins. Users can create Meme coins with viral potential.</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-image">⚡</div>
+                <div class="feature-content">
+                    <h3>BSC Ecosystem</h3>
+                    <p>Deployed on Binance Smart Chain, PENGU.FUN offers ultra-low Gas fees and fast transactions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="steps-section" id="how-it-works">
+        <div class="steps-container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p style="color: var(--text-brown);">Get started with PENGU.FUN in 3 simple steps</p>
+            </div>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-image">🎨</div>
+                    <h3>Meme Culture</h3>
+                    <p>PENGU.FUN inherits the meme culture of Pudgy Penguins. Create meme coins with viral spread on X platform.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-image">💎</div>
+                    <h3>Dividend Pool</h3>
+                    <p>Smart contracts ensure transparent dividend distribution. Participate in social tasks to receive monthly dividends.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-image">🌍</div>
+                    <h3>Global Frenzy</h3>
+                    <p>Connect Pudgy meme culture with hundreds of millions of BSC users, creating a global meme coin frenzy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span>🐧</span>
+                <span>PENGU.FUN</span>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-link">𝕏</a>
+                <a href="#" class="social-link">📱</a>
+                <a href="#" class="social-link">💬</a>
+                <a href="#" class="social-link">🐙</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© Copyright 2025 PENGU.FUN. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
